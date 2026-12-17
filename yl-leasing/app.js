@@ -167,7 +167,7 @@
         const c=L.record(db,u.id);
         return `<tr data-act="select" data-id="${u.id}" class="${u.id===selected?'chosen':''}"><td>${btn(addr(u.id),'select',u.id,'link')}${directory?'<small>'+e(u.id)+'</small>':''}</td><td>${e(c?.tenant||'—')}</td><td>${e(c?.lessee||(c?'待核':'—'))}</td><td>${c?(c.start||'待核')+' 至 '+(c.end||'待核'):'—'}${c&&!c.signed&&c.stage?'<small>拟定租期</small>':''}</td><td>${area(u)}</td><td>${badge(L.status(db,u.id))}</td></tr>`;
       }),'ledger')}
-      <div class="map-foot"><span>${icon('calendar',15)} 演示日 2026 年 12 月 15 日</span>${btn('导出台账','csv','units','link','download')}</div>`;
+      <div class="map-foot"><span>${icon('calendar',15)} 演示日 2026 年 12 月 15 日</span>${btn('联铺交付核对','joinDates','','link','calendar')}${btn('导出台账','csv','units','link','download')}</div>`;
   }
   function contractLink(c){
     return `<button class="doc-link" data-act="detail" data-id="${c.key}"><span class="doc-icon">${icon('file',21)}</span>
@@ -316,6 +316,37 @@
   function updatePreview(){
     if(!preview)return;
     try{preview(data())}catch(err){$('#preview').textContent=err.message}
+  }
+  function joinDates(){
+    const other=L.segment(db,selected).find(u=>u.id!==selected)||db.units.find(u=>u.id!==selected);
+    const pick=(key,id)=>field('门牌 '+key,'<select name="'+key+'">'+db.units.map(u=>
+      option(u.id,u.id+' · '+L.address(db,u.id)+' · '+L.status(db,u.id),id)).join('')+'</select>');
+    const active=id=>contracts(id).filter(c=>c.signed);
+    const describe=id=>{
+      const last=active(id).map(c=>c.end).sort().at(-1);
+      return id+' '+L.status(db,id)+(last?'，末份已签至 '+last:'，无已签日期');
+    };
+    modal('联铺交付核对',pick('A',selected)+pick('B',other.id)+
+      field('所需连续天数',input('days',45,'type="number" min="1" max="3650"'))+
+      helpText('默认列出同街段候选，请核对是否相邻。仅带入档案信息，已到期仍须确认腾退。')+
+      '<p id="preview"></p>','核对共同空档',f=>{
+        if(f.A===f.B)throw Error('请选两个不同门牌');
+        const ids=[f.A,f.B];
+        const checkPeriods=v=>{
+          const rows=v.periods.split(/[,，]/).map(s=>s.trim());
+          if(rows.length!==2)throw Error('请按门牌顺序填写两段空档，未核填 ?');
+          rows.forEach((r,i)=>{
+            if(r==='?')return;
+            const [start,end]=r.split('/');
+            const hit=active(ids[i]).find(c=>c.start<=end&&c.end>=start);
+            if(hit)throw Error(ids[i]+' 与已签租期 '+hit.start+' 至 '+hit.end+' 重叠，请核对交付日');
+          });
+        };
+        window.ylOpenTrial({periods:'?,?',needed:f.days},ids.map(describe).join('。')+
+          '。按上方顺序填写已核实空档，如 2028-01-01/2028-02-29，门牌间用逗号分隔。仅在本页校验已签冲突。',checkPeriods);
+      });
+    preview=f=>{$('#preview').textContent=[f.A,f.B].map(describe).join('。')};
+    updatePreview();
   }
   function quotation(id){
     const ids=db.units.filter(u=>!u.unknown&&!L.next(db,u.id)).map(u=>u.id);
@@ -627,6 +658,7 @@
       case 'help':return help();
       case 'schema':return schema();
       case 'payload':return download('业财分录_'+L.PERIOD+'.json',JSON.stringify(L.payload(db),null,2),'application/json');
+      case 'joinDates':return joinDates();
       case 'csv':return csv(id);
       case 'import':return importFinance();
       case 'align':return modal('模拟财务入账',helpText('将以当前业务分录完整覆盖合成财务快照，清除原有差异。此操作仅验证接口回读流程，不代表真实财务确认。')+confirmBox('已核对差异，同意替换本地财务样例。'),'确认模拟',()=>{
