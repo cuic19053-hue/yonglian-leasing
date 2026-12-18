@@ -2,6 +2,18 @@
 
 [永联黑客松 · 19 项目录](https://github.com/cuic19053-hue/yonglian-ai-hackathon#projects) · [启动与演示](启动说明.md)
 
+## 演示视频
+
+**[▶ 观看演示 · 01:17](https://raw.githubusercontent.com/cuic19053-hue/yonglian-leasing/main/media/demo.mp4)**　两间铺能一起用满三十五天吗？
+
+[![点击观看 16 永联商业街 · 联铺交付 的演示视频](media/cover.jpg)](https://raw.githubusercontent.com/cuic19053-hue/yonglian-leasing/main/media/demo.mp4)
+
+00:00 核对门牌　·　00:29 排查冲突　·　00:48 对齐空档
+
+1080p · 中文合成旁白与字幕 · 合成业务样例　[视频文件](https://github.com/cuic19053-hue/yonglian-leasing/blob/main/media/demo.mp4) · [SRT 字幕](media/demo.zh-CN.srt)
+
+## 动手试算
+
 **16 · 联铺到底能一起租几天**　打开项目后按 Alt + T。把第二铺可用起日提前到 2 月 1 日，再把其中一铺替换为问号。
 
 合成样例核对　共同可用期从 31 天变为 59 天。信息不全时停止给出可租结论。试算可导出并在本机复算，不改写业务单据。
