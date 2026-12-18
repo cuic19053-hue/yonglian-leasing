@@ -4,13 +4,15 @@
 
 ## 演示视频
 
-**[▶ 观看演示 · 01:17](https://raw.githubusercontent.com/cuic19053-hue/yonglian-leasing/main/media/demo.mp4)**　两间铺能一起用满三十五天吗？
+**[下载有声 MP4 · 01:17](https://raw.githubusercontent.com/cuic19053-hue/yonglian-leasing/main/media/demo.mp4)**　两间铺能一起用满三十五天吗？
 
-[![点击观看 16 永联商业街 · 联铺交付 的演示视频](media/cover.jpg)](https://raw.githubusercontent.com/cuic19053-hue/yonglian-leasing/main/media/demo.mp4)
+下方为全长静音演示，点击画面可下载有声版。
+
+[![全长静音演示 · 16 永联商业街 · 联铺交付 的演示视频](media/demo.webp)](https://raw.githubusercontent.com/cuic19053-hue/yonglian-leasing/main/media/demo.mp4)
 
 00:00 核对门牌　·　00:29 排查冲突　·　00:48 对齐空档
 
-1080p · 中文合成旁白与字幕 · 合成业务样例　[视频文件](https://github.com/cuic19053-hue/yonglian-leasing/blob/main/media/demo.mp4) · [SRT 字幕](media/demo.zh-CN.srt)
+1080p · 中文合成旁白与字幕 · 合成业务样例　[封面](media/cover.jpg) · [SRT 字幕](media/demo.zh-CN.srt)
 
 ## 动手试算
 
